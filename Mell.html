@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala de Alexandra Mellissa - Fevereiro 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 1000px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #4a6fa5;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+
+        .employee-info {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid #4a6fa5;
+        }
+
+        .employee-info h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #4a6fa5;
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .calendar-section {
+            margin-bottom: 40px;
+        }
+
+        .calendar-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .month-year {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .day-header {
+            background-color: #4a6fa5;
+            color: white;
+            text-align: center;
+            padding: 15px 5px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .day {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px 5px;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .day:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .day-number {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .day-status {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 20px;
+            margin-top: 5px;
+        }
+
+        .morning { background-color: #4a9df0; color: white; }
+        .cti { background-color: #ffb74d; color: #333; }
+        .uco { background-color: #81c784; color: white; }
+        .plantao { background-color: #ba68c8; color: white; }
+        .folga { background-color: #e0e0e0; color: #666; }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .summary {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .summary h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .summary-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4a6fa5;
+            margin-bottom: 10px;
+        }
+
+        .summary-label {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .calendar {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 5px;
+            }
+            
+            .day {
+                min-height: 70px;
+                padding: 10px 3px;
+            }
+            
+            .day-number {
+                font-size: 1.1rem;
+            }
+            
+            .day-status {
+                font-size: 0.7rem;
+                padding: 3px 5px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Escala de Trabalho - Fevereiro 2026</h1>
+            <p class="subtitle">Fisioterapia - Controle de Escala Individual</p>
+        </header>
+
+        <div class="employee-info">
+            <h2>Alexandra Melissa Moura de Farias</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Matrícula:</span>
+                    <span class="info-value">85285</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Função:</span>
+                    <span class="info-value">Fisioterapeuta</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Horário:</span>
+                    <span class="info-value">07:00 às 19:00</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Total de dias no mês:</span>
+                    <span class="info-value">28</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="calendar-section">
+            <h2>Calendário de Fevereiro 2026</h2>
+            <div class="month-year">Fevereiro 2026</div>
+            
+            <div class="calendar" id="calendar">
+                <!-- Dias da semana -->
+                <div class="day-header">Dom</div>
+                <div class="day-header">Seg</div>
+                <div class="day-header">Ter</div>
+                <div class="day-header">Qua</div>
+                <div class="day-header">Qui</div>
+                <div class="day-header">Sex</div>
+                <div class="day-header">Sáb</div>
+                
+                <!-- Dias do mês serão gerados pelo JavaScript -->
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color morning"></div>
+                <span>Manhã (M) - Trabalhando</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color cti"></div>
+                <span>Plantão CTI (PCti) - Trabalhando</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color uco"></div>
+                <span>Plantão UCO (PUco) - Trabalhando</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color plantao"></div>
+                <span>Plantão (P) - Trabalhando</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color folga"></div>
+                <span>Folga (F) - Não Trabalha</span>
+            </div>
+        </div>
+
+        <div class="summary">
+            <h2>Resumo do Mês</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-value" id="working-days">0</div>
+                    <div class="summary-label">Dias Trabalhando</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="cti-days">0</div>
+                    <div class="summary-label">Plantões CTI</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="uco-days">0</div>
+                    <div class="summary-label">Plantões UCO</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="off-days">0</div>
+                    <div class="summary-label">Dias de Folga</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Escala de Fisioterapia - Hospital | Fevereiro 2026</p>
+        <p>Atualizado em: <span id="current-date"></span></p>
+    </footer>
+
+    <script>
+        // Dados CORRETOS da escala de Alexandra Melissa (do PDF fornecido)
+        const escalaAlexandra = [
+            "PCti", "M", "F", "F", "F", "PCti", "F",   // Dias 1-7
+            "PCti", "F", "M", "PUco", "F", "F", "F",   // Dias 8-14
+            "PUco", "F", "M", "PUco", "F", "F", "F",   // Dias 15-21
+            "P", "F", "M", "PUco", "F", "F", "F"       // Dias 22-28
+        ];
+
+        // Mapeamento CORRETO dos status
+        const statusMap = {
+            "F": { class: "folga", label: "Folga", isWorking: false },
+            "M": { class: "morning", label: "Manhã", isWorking: true },
+            "PCti": { class: "cti", label: "Plantão CTI", isWorking: true },
+            "PUco": { class: "uco", label: "Plantão UCO", isWorking: true },
+            "P": { class: "plantao", label: "Plantão", isWorking: true }
+        };
+
+        // Contadores para o resumo
+        let workingDays = 0;
+        let ctiDays = 0;
+        let ucoDays = 0;
+        let offDays = 0;
+
+        // Função para criar o calendário
+        function createCalendar() {
+            const calendar = document.getElementById('calendar');
+            
+            // Fevereiro 2026 começa no domingo (01/02/2026)
+            // Criar os 28 dias de fevereiro
+            for (let day = 1; day <= 28; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'day';
+                
+                const dayNumber = document.createElement('div');
+                dayNumber.className = 'day-number';
+                dayNumber.textContent = day;
+                
+                const statusElement = document.createElement('div');
+                const status = escalaAlexandra[day - 1];
+                const statusInfo = statusMap[status];
+                
+                if (statusInfo) {
+                    statusElement.className = `day-status ${statusInfo.class}`;
+                    statusElement.textContent = statusInfo.label;
+                    
+                    // Atualizar contadores
+                    if (statusInfo.isWorking) {
+                        workingDays++;
+                    } else {
+                        offDays++;
+                    }
+                    
+                    if (status === "PCti") ctiDays++;
+                    if (status === "PUco") ucoDays++;
+                } else {
+                    statusElement.className = 'day-status folga';
+                    statusElement.textContent = 'Folga';
+                    offDays++;
+                }
+                
+                dayElement.appendChild(dayNumber);
+                dayElement.appendChild(statusElement);
+                calendar.appendChild(dayElement);
+            }
+            
+            // Atualizar o resumo
+            document.getElementById('working-days').textContent = workingDays;
+            document.getElementById('cti-days').textContent = ctiDays;
+            document.getElementById('uco-days').textContent = ucoDays;
+            document.getElementById('off-days').textContent = offDays;
+        }
+
+        // Função para formatar a data atual
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+            document.getElementById('current-date').textContent = now.toLocaleDateString('pt-BR', options);
+        }
+
+        // Inicializar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            createCalendar();
+            updateCurrentDate();
+        });
+    </script>
+</body>
+</html>
